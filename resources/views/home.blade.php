@@ -2,7 +2,6 @@
 
 @section('content')
 
-
 <!--.side-menu-->
 
 <h2 class="text-center text-secondary pb-2">PANEL DE CONTROL</h2>
@@ -16,9 +15,9 @@
                 <div class="col-12 col-sm-6 col-lg-3">
                     <article class="statistic-box red">
                         <div>
-                            <div class="number text-light">1000</div>
+                            <div class="number text-light">{{$total_usuario}}</div>
                             <div class="caption">
-                                <div>PACIENTE</div>
+                                <div>USUARIO</div>
                             </div>
                         </div>
                     </article>
@@ -27,9 +26,9 @@
                 <div class="col-12 col-sm-6 col-lg-3">
                     <article class="statistic-box purple">
                         <div>
-                            <div class="number text-light">1000</div>
+                            <div class="number text-light">{{$total_cliente}}</div>
                             <div class="caption">
-                                <div>MEDICO</div>
+                                <div>CLIENTE</div>
                             </div>
                         </div>
                     </article>
@@ -38,9 +37,9 @@
                 <div class="col-12 col-sm-6 col-lg-3">
                     <article class="statistic-box green">
                         <div>
-                            <div class="number text-light">1000</div>
+                            <div class="number text-light">{{$total_venta}}</div>
                             <div class="caption">
-                                <div>ESPECIALIDAD</div>
+                                <div>VENTAS DE HOY</div>
                             </div>
                         </div>
                     </article>
@@ -49,20 +48,9 @@
                 <div class="col-12 col-sm-6 col-lg-3">
                     <article class="statistic-box yellow">
                         <div>
-                            <div class="number text-light">1000</div>
+                            <div class="number text-light">{{$total_producto}}</div>
                             <div class="caption">
-                                <div>USUARIO</div>
-                            </div>
-                        </div>
-                    </article>
-                </div>
-
-                <div class="col-12">
-                    <article class="statistic-box bg-info">
-                        <div>
-                            <div class="number text-light">1000</div>
-                            <div class="caption">
-                                <div>CITAS PENDIENTES</div>
+                                <div>PRODUCTO</div>
                             </div>
                         </div>
                     </article>
@@ -84,10 +72,49 @@
 
 <!--.container-fluid-->
 <!--.page-content-->
-</body>
+<!-- </body> -->
 
+<script>
+        let datas = <?php echo json_encode($ventas); ?>
 
+        const $grafica = document.querySelector("#grafica");
+        const etiquetas = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre",
+            "Octubre", "Noviembre", "Diciembre"
+        ]
 
+        const datosVentas2021 = {
+            label: "Ventas - " + <?= date('Y') ?>,
+            data: datas, // La data es un arreglo que debe tener la misma cantidad de valores que la cantidad de etiquetas
+            backgroundColor: 'rgba(54, 162, 235, 0.2)', // Color de fondo
+            borderColor: 'rgba(54, 162, 235, 1)', // Color del borde
+            borderWidth: 1, // Ancho del borde
+        };
 
+        new Chart($grafica, {
+            type: 'bar', // Tipo de gráfica
+            data: {
+                labels: etiquetas,
+                datasets: [
+                    datosVentas2021,
+                    // Aquí más datos...
+                ]
+            },
+            options: {
+                scales: {
+                    yAxes: [{
+                        ticks: {
+                            beginAtZero: true
+                        }
+                    }],
+                },
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'REPORTE DE VENTAS REALIZADAS'
+                    }
+                }
+            }
+        });
+    </script>
 
 @endsection

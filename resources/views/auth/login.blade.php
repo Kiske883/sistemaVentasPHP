@@ -1,95 +1,80 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inicio de sesión</title>
+    <title>SalesSystem Laravel</title>
 
-    {{-- Tailwind CDN (si ya lo tienes compilado con Vite, quítalo) --}}
+    {{-- Tailwind CDN --}}
     <script src="https://cdn.tailwindcss.com"></script>
 
-    {{-- Iconos --}}
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    {{-- Dark mode por defecto --}}
-    <script>
-        document.documentElement.classList.add('dark');
-    </script>
+    {{-- Tu CSS --}}
+    <link rel="stylesheet" href="{{ asset('css/login.css') }}">
 </head>
 
-<body class="bg-gray-900 text-gray-200 min-h-screen flex items-center justify-center">
+<body class="bg-gray-900 min-h-screen flex flex-col">
 
-    <div class="w-full max-w-md p-8 bg-gray-800 rounded-2xl shadow-xl">
+    {{-- HEADER --}}
+    <header class="main-header bg-gray-800 text-white">
+        <div class="logo-container">
+            <img src="https://laravel.com/img/logomark.min.svg" alt="Laravel Logo" class="logo">
+        </div>
+        <h1 class="header-title text-white">SalesSystem Laravel</h1>
+    </header>
 
-        {{-- Título --}}
-        <h1 class="text-3xl font-bold text-center mb-6">Bienvenido</h1>
+    {{-- LOGIN CARD centrado verticalmente --}}
+    <div class="flex-1 flex items-center justify-center">
+        <div class="bg-gray-800 p-8 rounded-2xl shadow-lg w-full max-w-md">
+            <h2 class="text-white text-2xl font-bold text-center mb-6">Iniciar sesión</h2>
 
-        {{-- Mensaje flash --}}
-        @if(session('mensaje'))
-            <div class="bg-yellow-600 text-yellow-100 p-3 rounded mb-4 text-sm">
+            {{-- Mensajes --}}
+            @if(session('mensaje'))
+            <div class="bg-yellow-600 text-white text-sm p-2 rounded mb-4">
                 {{ session('mensaje') }}
             </div>
-        @endif
+            @endif
 
-        <form method="POST" action="{{ route('login') }}" class="space-y-6">
-            @csrf
+            <form method="POST" action="{{ route('login') }}" class="space-y-4">
+                @csrf
 
-            {{-- Usuario --}}
-            <div>
-                <label for="usuario" class="block mb-1 font-semibold">Usuario</label>
-                <div class="relative">
-                    <input
-                        id="usuario"
-                        type="text"
-                        name="usuario"
-                        value="{{ old('usuario') }}"
-                        class="w-full px-4 py-2 rounded bg-gray-700 border border-gray-600
-                               focus:border-blue-500 focus:ring focus:ring-blue-400/30 outline-none"
-                        placeholder="Introduce tu usuario"
-                    >
-                    <i class="fa fa-user absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                {{-- Usuario --}}
+                <div>
+                    <label class="text-gray-300 text-sm">Usuario</label>
+                    <input type="text" name="usuario" value="{{ old('usuario') }}"
+                        class="w-full mt-1 p-2 rounded bg-gray-700 text-white focus:outline-none">
+                    @error('usuario')
+                    <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
 
-                @error('usuario')
+                {{-- Contraseña --}}
+                <div>
+                    <label class="text-gray-300 text-sm">Contraseña</label>
+                    <input type="password" name="password"
+                        class="w-full mt-1 p-2 rounded bg-gray-700 text-white focus:outline-none">
+                    @error('password')
                     <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
-                @enderror
-            </div>
-
-            {{-- Contraseña --}}
-            <div>
-                <label for="password" class="block mb-1 font-semibold">Contraseña</label>
-                <div class="relative">
-                    <input
-                        id="password"
-                        type="password"
-                        name="password"
-                        class="w-full px-4 py-2 rounded bg-gray-700 border border-gray-600
-                               focus:border-blue-500 focus:ring focus:ring-blue-400/30 outline-none"
-                        placeholder="Introduce tu contraseña"
-                    >
-                    <i id="togglePwd"
-                       class="fa fa-eye absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 cursor-pointer">
-                    </i>
+                    @enderror
                 </div>
 
-                @error('password')
-                    <p class="text-red-400 text-sm mt-1">{{ $message }}</p>
-                @enderror
-            </div>
+                {{-- Olvidé contraseña --}}
+                <div class="text-right">
+                    <a href="#" class="text-sm text-blue-400 hover:text-blue-300">Olvidé mi contraseña</a>
+                </div>
 
-            {{-- Olvidé contraseña --}}
-            <div class="text-right">
-                <a href="#" class="text-sm text-blue-400 hover:text-blue-300">Olvidé mi contraseña</a>
-            </div>
-
-            {{-- Botón --}}
-            <button
-                type="submit"
-                class="w-full py-2 bg-blue-600 hover:bg-blue-700 rounded text-white font-semibold transition">
-                Iniciar sesión
-            </button>
-        </form>
+                <button type="submit"
+                    class="w-full bg-red-600 hover:bg-red-700 text-white font-semibold py-2 rounded transition">
+                    Iniciar sesión
+                </button>
+            </form>
+        </div>
     </div>
+
+    {{-- FOOTER --}}
+    <footer class="main-footer bg-gray-900 text-white text-center py-3">
+        kskCode &copy; {{ date('Y') }}
+    </footer>
 
     {{-- Script para ver/ocultar contraseña --}}
     <script>
@@ -105,4 +90,5 @@
     </script>
 
 </body>
+
 </html>

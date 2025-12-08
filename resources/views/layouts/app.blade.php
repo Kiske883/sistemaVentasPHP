@@ -18,7 +18,7 @@
         <link href="{{asset('app/publico/css/lib/font-awesome/font-awesome.min.css')}}" rel="stylesheet">
         <link href="{{asset('bootstrap5/css/bootstrap.min.css')}}" rel="stylesheet"
             integrity="sha384-BmbxuPwQa2lc/FVzBcNJ7UAyJxM6wuqIj61tLrc4wSX0szH/Ev+nYRRuWlolflfl" crossorigin="anonymous">
-
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
         <link rel="stylesheet" href="{{asset('app/publico/css/lib/lobipanel/lobipanel.min.css')}}">
         <link rel="stylesheet" href="{{asset('app/publico/css/separate/vendor/lobipanel.min.css')}}">
         <link rel="stylesheet" href="{{asset('app/publico/css/lib/jqueryui/jquery-ui.min.css')}}">
@@ -140,8 +140,8 @@
                                 </button>
                                 <div class="dropdown-menu dropdown-menu-right pt-0" aria-labelledby="dd-user-menu">
 
-                                    <h5 class="p-2 text-center nomInfo">Nombre y apellido del usuario</h5>
-                                    <a class="dropdown-item" href=""><span
+                                    <h5 class="p-2 text-center nomInfo">{{Auth::user()->nombre . ' ' . Auth::user()->apellido}}</h5>
+                                    <a class="dropdown-item" href="{{route('usuario.perfil')}}"><span
                                             class="font-icon glyphicon glyphicon-user"></span>Perfil</a>
                                     <a class="dropdown-item" href=""><span
                                             class="font-icon glyphicon glyphicon-lock"></span>Cambiar contraseña</a>
@@ -176,21 +176,26 @@
         <div class="mobile-menu-left-overlay">
         </div>
         <nav class="side-menu">
-            
+
             <ul class="side-menu-list p-0">
                 <li class="red">
                     <a href="{{route('home')}}" class="{{ Request::is('home*') ? 'activo' : ''}}">
-                        <img src="{{asset('img-inicio/house.png')}}" class="img-inicio" alt="">
-                        {{-- <i class="fas fa-house-user"></i> --}}
-                        <span class="lbl">INICIO</span>
+                        <div>
+                            <!-- <img src="{{asset('img-inicio/house.png')}}" class="img-inicio" alt=""> -->
+                            {{-- <i class="fas fa-house-user"></i> --}}
+                            <i class="bi bi-house img-inicio" class="img-inicio"></i>
+                            <span class="lbl">INICIO</span>
+                        </div>
                     </a>
                 </li>
 
                 <li class="grey with-sub {{ Request::is('cita*') ? 'opened' : ''}}">
                     <span>
-                        <img src="{{asset('img-inicio/programar.png')}}" class="img-inicio" alt="">
-                        {{-- <i class="fas fa-sort-amount-up-alt"></i> --}}
-                        <span class="lbl">CITAS</span>
+                        <div>
+                            <i class="bi bi-gear img-inicio" class="img-inicio"></i>
+                            {{-- <i class="fas fa-sort-amount-up-alt"></i> --}}
+                            <span class="lbl">CITAS</span>
+                        </div>
                     </span>
                     <ul>
                         <li>
@@ -208,13 +213,15 @@
                     </ul>
                 </li>
 
-                
+
 
                 <li class="red">
                     <a href="{{route('empresa.index')}}" class="{{ Request::is('empresa*') ? 'activo' : ''}}">
-                        <img src="{{asset('img-inicio/info.png')}}" class="img-inicio" alt="">
-                        {{-- <i class="fas fa-exclamation"></i> --}}
-                        <span class="lbl">ACERCA DE</span>
+                        <div>
+                            <i class="bi bi-info-circle img-inicio"  class="img-inicio"></i>
+                            {{-- <i class="fas fa-exclamation"></i> --}}
+                            <span class="lbl">ACERCA DE</span>
+                        </div>
                     </a>
                 </li>
 
@@ -269,41 +276,41 @@
 
     <script>
         $(function() {
-			$('#example').DataTable({
-				select: {
-					//style: 'multi'
-				},
+            $('#example').DataTable({
+                select: {
+                    //style: 'multi'
+                },
                 responsive: true,
-            "language": {
-                "sProcessing":     "Procesando...",
-                "sLengthMenu":     "Mostrar _MENU_ registros",
-                "sZeroRecords":    "No se encontraron resultados",
-                "sEmptyTable":     "Ningún dato disponible en esta tabla =(",
-                "sInfo":           "Registros del _START_ al _END_ de _TOTAL_ registros",
-                "sInfoEmpty":      "Registros del 0 al 0 de 0 registros",
-                "sInfoFiltered":   "-",
-                "sInfoPostFix":    "",
-                "sSearch":         "Buscar:",
-                "sUrl":            "",
-                "sInfoThousands":  ",",
-                "sLoadingRecords": "Cargando...",
-                "oPaginate": {
-                    "sFirst":    "Primero",
-                    "sLast":     "Último",
-                    "sNext":     "Siguiente",
-                    "sPrevious": "Anterior"
-                },
-                "oAria": {
-                    "sSortAscending":  ": Activar para ordenar la columna de manera ascendente",
-                    "sSortDescending": ": Activar para ordenar la columna de manera descendente"
-                },
-                "buttons": {
-                    "copy": "Copiar",
-                    "colvis": "Visibilidad"
+                "language": {
+                    "sProcessing": "Procesando...",
+                    "sLengthMenu": "Mostrar _MENU_ registros",
+                    "sZeroRecords": "No se encontraron resultados",
+                    "sEmptyTable": "Ningún dato disponible en esta tabla =(",
+                    "sInfo": "Registros del _START_ al _END_ de _TOTAL_ registros",
+                    "sInfoEmpty": "Registros del 0 al 0 de 0 registros",
+                    "sInfoFiltered": "-",
+                    "sInfoPostFix": "",
+                    "sSearch": "Buscar:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "Cargando...",
+                    "oPaginate": {
+                        "sFirst": "Primero",
+                        "sLast": "Último",
+                        "sNext": "Siguiente",
+                        "sPrevious": "Anterior"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    },
+                    "buttons": {
+                        "copy": "Copiar",
+                        "colvis": "Visibilidad"
+                    }
                 }
-            }
-			});
-		});
+            });
+        });
     </script>
 
 
@@ -314,101 +321,109 @@
     <script type="text/javascript" src="{{asset('loader/loader.js')}}"></script>
 
     <script>
-        $(document).ready(function () {
+        $(document).ready(function() {
 
-			$('.panel').lobiPanel({
-				sortable: true
-			});
-			$('.panel').on('dragged.lobiPanel', function (ev, lobiPanel) {
-				$('.dahsboard-column').matchHeight();
-			});
+            $('.panel').lobiPanel({
+                sortable: true
+            });
+            $('.panel').on('dragged.lobiPanel', function(ev, lobiPanel) {
+                $('.dahsboard-column').matchHeight();
+            });
 
-			google.charts.load('current', { 'packages': ['corechart'] });
-			google.charts.setOnLoadCallback(drawChart);
-			function drawChart() {
-				var dataTable = new google.visualization.DataTable();
-				dataTable.addColumn('string', 'Day');
-				dataTable.addColumn('number', 'Values');
-				// A column for custom tooltip content
-				dataTable.addColumn({ type: 'string', role: 'tooltip', 'p': { 'html': true } });
-				dataTable.addRows([
-					['MON', 130, ' '],
-					['TUE', 130, '130'],
-					['WED', 180, '180'],
-					['THU', 175, '175'],
-					['FRI', 200, '200'],
-					['SAT', 170, '170'],
-					['SUN', 250, '250'],
-					['MON', 220, '220'],
-					['TUE', 220, ' ']
-				]);
+            google.charts.load('current', {
+                'packages': ['corechart']
+            });
+            google.charts.setOnLoadCallback(drawChart);
 
-				var options = {
-					height: 314,
-					legend: 'none',
-					areaOpacity: 0.18,
-					axisTitlesPosition: 'out',
-					hAxis: {
-						title: '',
-						textStyle: {
-							color: '#fff',
-							fontName: 'Proxima Nova',
-							fontSize: 11,
-							bold: true,
-							italic: false
-						},
-						textPosition: 'out'
-					},
-					vAxis: {
-						minValue: 0,
-						textPosition: 'out',
-						textStyle: {
-							color: '#fff',
-							fontName: 'Proxima Nova',
-							fontSize: 11,
-							bold: true,
-							italic: false
-						},
-						baselineColor: '#16b4fc',
-						ticks: [0, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300, 325, 350],
-						gridlines: {
-							color: '#1ba0fc',
-							count: 15
-						}
-					},
-					lineWidth: 2,
-					colors: ['#fff'],
-					curveType: 'function',
-					pointSize: 5,
-					pointShapeType: 'circle',
-					pointFillColor: '#f00',
-					backgroundColor: {
-						fill: '#008ffb',
-						strokeWidth: 0,
-					},
-					chartArea: {
-						left: 0,
-						top: 0,
-						width: '100%',
-						height: '100%'
-					},
-					fontSize: 11,
-					fontName: 'Proxima Nova',
-					tooltip: {
-						trigger: 'selection',
-						isHtml: true
-					}
-				};
+            function drawChart() {
+                var dataTable = new google.visualization.DataTable();
+                dataTable.addColumn('string', 'Day');
+                dataTable.addColumn('number', 'Values');
+                // A column for custom tooltip content
+                dataTable.addColumn({
+                    type: 'string',
+                    role: 'tooltip',
+                    'p': {
+                        'html': true
+                    }
+                });
+                dataTable.addRows([
+                    ['MON', 130, ' '],
+                    ['TUE', 130, '130'],
+                    ['WED', 180, '180'],
+                    ['THU', 175, '175'],
+                    ['FRI', 200, '200'],
+                    ['SAT', 170, '170'],
+                    ['SUN', 250, '250'],
+                    ['MON', 220, '220'],
+                    ['TUE', 220, ' ']
+                ]);
 
-				var chart = new google.visualization.AreaChart(document.getElementById('chart_div'));
-				chart.draw(dataTable, options);
-			}
-			$(window).resize(function () {
-				drawChart();
-				setTimeout(function () {
-				}, 1000);
-			});
-		});
+                var options = {
+                    height: 314,
+                    legend: 'none',
+                    areaOpacity: 0.18,
+                    axisTitlesPosition: 'out',
+                    hAxis: {
+                        title: '',
+                        textStyle: {
+                            color: '#fff',
+                            fontName: 'Proxima Nova',
+                            fontSize: 11,
+                            bold: true,
+                            italic: false
+                        },
+                        textPosition: 'out'
+                    },
+                    vAxis: {
+                        minValue: 0,
+                        textPosition: 'out',
+                        textStyle: {
+                            color: '#fff',
+                            fontName: 'Proxima Nova',
+                            fontSize: 11,
+                            bold: true,
+                            italic: false
+                        },
+                        baselineColor: '#16b4fc',
+                        ticks: [0, 25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300, 325, 350],
+                        gridlines: {
+                            color: '#1ba0fc',
+                            count: 15
+                        }
+                    },
+                    lineWidth: 2,
+                    colors: ['#fff'],
+                    curveType: 'function',
+                    pointSize: 5,
+                    pointShapeType: 'circle',
+                    pointFillColor: '#f00',
+                    backgroundColor: {
+                        fill: '#008ffb',
+                        strokeWidth: 0,
+                    },
+                    chartArea: {
+                        left: 0,
+                        top: 0,
+                        width: '100%',
+                        height: '100%'
+                    },
+                    fontSize: 11,
+                    fontName: 'Proxima Nova',
+                    tooltip: {
+                        trigger: 'selection',
+                        isHtml: true
+                    }
+                };
+
+                var chart = new google.visualization.AreaChart(document.getElementById('chart_div'));
+                chart.draw(dataTable, options);
+            }
+            $(window).resize(function() {
+                drawChart();
+                setTimeout(function() {}, 1000);
+            });
+        });
     </script>
     <script src="{{asset('app/publico/js/app.js')}}">
     </script>
@@ -417,11 +432,11 @@
     <script src="{{asset('app/publico/js/lib/jquery-flex-label/jquery.flex.label.js')}}"></script>
 
     <script type="application/javascript">
-        (function ($) {
-        $(document).ready(function () {
-            $('.fl-flex-label').flexLabel();
-        });
-    })(jQuery);
+        (function($) {
+            $(document).ready(function() {
+                $('.fl-flex-label').flexLabel();
+            });
+        })(jQuery);
     </script>
 
 

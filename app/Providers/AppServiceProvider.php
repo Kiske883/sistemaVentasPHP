@@ -25,6 +25,39 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        
+
+        $total_usuario = DB::select(' select count(*) as total from usuario where estado = 1');
+        View::share('total_usuario', $total_usuario[0]->total);
+
+        $total_cliente = DB::select(' select count(*) as total from cliente');
+        View::share('total_cliente', $total_cliente[0]->total);
+
+        $total_venta = DB::select(' select sum(total) as total from venta where date(fecha) = date(CURRENT_TIMESTAMP)');
+        View::share('total_venta', $total_venta[0]->total);
+
+        $total_producto = DB::select(' select count(*) as total from producto where estado = 1');
+        View::share('total_producto', $total_producto[0]->total);
+
+        $venta = DB::select("
+                                SELECT 
+                                    SUM(venta.pagoTotal) AS tot,
+                                    MONTHNAME(venta.fecha) AS fecha,
+                                    MONTH(venta.fecha) AS fechaN,
+                                    venta.total,
+                                    venta.id_venta
+                                FROM venta
+                                WHERE EXTRACT(YEAR FROM venta.fecha) = EXTRACT(YEAR FROM NOW())
+                                  AND venta.estado = 1
+                                GROUP BY MONTHNAME(venta.fecha),MONTH(venta.fecha),venta.total,venta.id_venta
+                                ORDER BY MONTH(venta.fecha) ASC
+        ");
+
+        $data = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+        foreach ($venta as $key => $value) {
+            $data[$value->fechaN - 1] = $value->tot;
+        }
+
+        View::share("ventas", $venta);
     }
 }

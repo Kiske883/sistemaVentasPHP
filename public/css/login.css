@@ -1,0 +1,39 @@
+/* HEADER FULL WIDTH */
+.main-header {
+    width: 100%;
+    border-bottom: 1px solid #f80a0a;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: center; /* Centra el texto */
+    align-items: center;
+    position: relative; /* Para colocar el logo en la izquierda */
+}
+
+/* Logo Laravel */
+.logo-container {
+    position: absolute;
+    left: 20px; /* Pegado a la izquierda */
+}
+
+.logo {
+    width: 50px;
+    height: auto;
+}
+
+/* Título centrado */
+.header-title {
+    margin: 0;
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* FOOTER */
+.main-footer {
+    margin-top: 40px;
+    width: 100%;
+    text-align: center;
+    padding: 15px 0;
+    border-top: 1px solid #f80a0a;
+    font-size: 14px;
+}
